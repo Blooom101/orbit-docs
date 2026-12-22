@@ -47,195 +47,268 @@
         "icon": "book-open",
         "groups": [
           {
-            "group": "Quick Links",
+            "group": "Get started",
             "pages": [
               "start/what-is-orbit",
-              "concepts/chat",
               "start/quickstart",
-              "help/faq",
-              "use/connect-claude"
-            ]
-          },
-          {
-            "group": "Start Here",
-            "pages": [
-              "start/what-is-orbit",
-              "start/why-orbit",
-              "start/autonomous-company",
-              "start/is-orbit-right",
-              "start/quickstart",
-              "start/what-next"
-            ]
-          },
-          {
-            "group": "Core Concepts",
-            "pages": [
               "concepts/overview",
-              "concepts/dashboard",
+              "help/faq"
+            ]
+          },
+          {
+            "group": "Daily use",
+            "pages": [
               "concepts/chat",
-              "concepts/briefing",
+              "concepts/dashboard",
               "concepts/inbox",
-              "concepts/vault",
-              "concepts/knowledge",
-              "concepts/agents",
-              "concepts/orbies",
-              "concepts/learnings",
-              "concepts/automations",
-              "concepts/marketplace",
               "concepts/crm",
               "concepts/calendar",
               "concepts/tasks",
-              "concepts/views",
-              "concepts/org-chart",
-              "concepts/projects",
+              "concepts/notetaker"
+            ]
+          },
+          {
+            "group": "Agents",
+            "pages": [
+              "concepts/agents",
+              "concepts/discover",
+              "use/scheduled-agents",
+              "concepts/automations",
+              "use/lead-forms",
+              "use/browser-agents",
+              "use/pause-agent",
+              "concepts/org-chart"
+            ]
+          },
+          {
+            "group": "Brain",
+            "pages": [
+              "concepts/knowledge",
               "concepts/decisions",
+              "concepts/vault",
               "concepts/trust-levels",
-              "concepts/how-it-fits"
+              "concepts/learnings",
+              "concepts/projects",
+              "concepts/views"
             ]
           },
           {
-            "group": "Use Orbit",
+            "group": "Accounts and tools",
             "pages": [
-              {
-                "group": "Daily workflow",
-                "pages": [
-                  "use/read-briefing",
-                  "use/process-inbox",
-                  "use/search-vault",
-                  "use/update-decision"
-                ]
-              },
-              {
-                "group": "Set up your AI company",
-                "pages": [
-                  "concepts/chat",
-                  "use/launch-orbie",
-                  "use/agent-builder",
-                  "use/add-agent",
-                  "use/assign-departments",
-                  "use/organize-org-chart",
-                  "use/create-project",
-                  "use/scheduled-agents",
-                  "use/browser-agents",
-                  "use/teams-agencies"
-                ]
-              },
-              {
-                "group": "Customers and outreach",
-                "pages": [
-                  "use/lead-forms"
-                ]
-              },
-              {
-                "group": "Work with knowledge",
-                "pages": [
-                  "use/file-authoritative",
-                  "use/handle-conflict"
-                ]
-              },
-              {
-                "group": "Integrations",
-                "pages": [
-                  "use/integrations-overview",
-                  "use/connect-your-tools",
-                  "use/connect-your-accounts"
-                ]
-              },
-              {
-                "group": "Connect an AI client",
-                "pages": [
-                  "use/connect-claude",
-                  "use/connect-claude-code",
-                  "use/connect-cursor",
-                  "use/connect-codex",
-                  "use/connect-n8n",
-                  "use/connect-chatgpt",
-                  "use/connect-gemini",
-                  "use/connect-perplexity",
-                  "use/mcp-skill"
-                ]
-              },
-              {
-                "group": "Communicate with agents",
-                "pages": [
-                  "use/send-message",
-                  "use/standing-instructions",
-                  "use/pause-agent",
-                  "use/broadcast"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Claude Education",
-            "pages": [
-              {
-                "group": "Get Oriented",
-                "pages": [
-                  "claude-education/overview",
-                  "claude-education/surfaces",
-                  "claude-education/models"
-                ]
-              },
-              {
-                "group": "Getting Things Done",
-                "pages": [
-                  "claude-education/claude-code-basics",
-                  "claude-education/folders-context",
-                  "claude-education/permissions",
-                  "claude-education/commands"
-                ]
-              },
-              {
-                "group": "Where Claude Works",
-                "pages": [
-                  "claude-education/local-vs-cloud",
-                  "claude-education/github"
-                ]
-              },
-              {
-                "group": "On a Schedule",
-                "pages": [
-                  "claude-education/cowork",
-                  "claude-education/routines-schedules"
-                ]
-              },
-              {
-                "group": "Your Setup",
-                "pages": [
-                  "claude-education/optimal-setup"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Reference",
-            "pages": [
-              "reference/mcp-tools",
+              "use/connect-your-accounts",
+              "use/integrations-overview",
               "reference/provisioned-tools",
-              "reference/messaging-limits",
-              "reference/webhooks",
-              "reference/api",
-              "reference/mcp-skill",
-              "reference/data-model",
-              "reference/self-hosted",
-              "reference/agents-vs-sessions"
+              "reference/messaging-limits"
             ]
           },
           {
-            "group": "Help & Resources",
+            "group": "Use Orbit from your AI client",
             "pages": [
+              "use/connect-claude",
+              "use/connect-claude-code",
+              "use/connect-chatgpt",
+              "use/connect-codex",
+              "use/connect-cursor",
+              "use/connect-other-clients",
+              "reference/mcp-skill"
+            ]
+          },
+          {
+            "group": "Team, billing and help",
+            "pages": [
+              "use/teams-agencies",
               "help/pricing",
               "help/security",
               "help/troubleshooting",
-              "help/faq",
               "help/comparisons",
               "help/glossary",
               "help/community"
+            ]
+          },
+          {
+            "group": "Developers",
+            "pages": [
+              "reference/webhooks",
+              "reference/mcp-tools",
+              "reference/api"
+            ]
+          },
+          {
+            "group": "Claude for beginners",
+            "pages": [
+              "claude-education/overview",
+              "claude-education/claude-code-basics",
+              "claude-education/routines-schedules"
             ]
           }
         ]
       }
     ]
-  }
+  },
+  "redirects": [
+    {
+      "source": "/start/why-orbit",
+      "destination": "/start/what-is-orbit"
+    },
+    {
+      "source": "/start/autonomous-company",
+      "destination": "/start/what-is-orbit"
+    },
+    {
+      "source": "/start/is-orbit-right",
+      "destination": "/start/what-is-orbit"
+    },
+    {
+      "source": "/start/what-next",
+      "destination": "/start/quickstart"
+    },
+    {
+      "source": "/concepts/briefing",
+      "destination": "/concepts/dashboard"
+    },
+    {
+      "source": "/concepts/how-it-fits",
+      "destination": "/concepts/overview"
+    },
+    {
+      "source": "/concepts/marketplace",
+      "destination": "/concepts/discover"
+    },
+    {
+      "source": "/concepts/orbies",
+      "destination": "/concepts/agents"
+    },
+    {
+      "source": "/use/launch-orbie",
+      "destination": "/concepts/discover"
+    },
+    {
+      "source": "/use/agent-builder",
+      "destination": "/concepts/agents"
+    },
+    {
+      "source": "/use/add-agent",
+      "destination": "/concepts/agents"
+    },
+    {
+      "source": "/use/assign-departments",
+      "destination": "/concepts/org-chart"
+    },
+    {
+      "source": "/use/organize-org-chart",
+      "destination": "/concepts/org-chart"
+    },
+    {
+      "source": "/use/create-project",
+      "destination": "/concepts/projects"
+    },
+    {
+      "source": "/use/read-briefing",
+      "destination": "/concepts/dashboard"
+    },
+    {
+      "source": "/use/process-inbox",
+      "destination": "/concepts/inbox"
+    },
+    {
+      "source": "/use/search-vault",
+      "destination": "/concepts/vault"
+    },
+    {
+      "source": "/use/update-decision",
+      "destination": "/concepts/decisions"
+    },
+    {
+      "source": "/use/file-authoritative",
+      "destination": "/concepts/trust-levels"
+    },
+    {
+      "source": "/use/handle-conflict",
+      "destination": "/concepts/trust-levels"
+    },
+    {
+      "source": "/use/send-message",
+      "destination": "/concepts/decisions"
+    },
+    {
+      "source": "/use/standing-instructions",
+      "destination": "/concepts/decisions"
+    },
+    {
+      "source": "/use/broadcast",
+      "destination": "/concepts/decisions"
+    },
+    {
+      "source": "/use/connect-your-tools",
+      "destination": "/use/integrations-overview"
+    },
+    {
+      "source": "/use/connect-gemini",
+      "destination": "/use/connect-other-clients"
+    },
+    {
+      "source": "/use/connect-perplexity",
+      "destination": "/use/connect-other-clients"
+    },
+    {
+      "source": "/use/connect-n8n",
+      "destination": "/use/connect-other-clients"
+    },
+    {
+      "source": "/use/mcp-skill",
+      "destination": "/reference/mcp-skill"
+    },
+    {
+      "source": "/reference/self-hosted",
+      "destination": "/help/security"
+    },
+    {
+      "source": "/reference/data-model",
+      "destination": "/concepts/overview"
+    },
+    {
+      "source": "/reference/agents-vs-sessions",
+      "destination": "/concepts/agents"
+    },
+    {
+      "source": "/claude-education/surfaces",
+      "destination": "/claude-education/overview"
+    },
+    {
+      "source": "/claude-education/models",
+      "destination": "/claude-education/overview"
+    },
+    {
+      "source": "/claude-education/folders-context",
+      "destination": "/claude-education/overview"
+    },
+    {
+      "source": "/claude-education/commands",
+      "destination": "/claude-education/overview"
+    },
+    {
+      "source": "/claude-education/permissions",
+      "destination": "/claude-education/claude-code-basics"
+    },
+    {
+      "source": "/claude-education/local-vs-cloud",
+      "destination": "/claude-education/claude-code-basics"
+    },
+    {
+      "source": "/claude-education/github",
+      "destination": "/claude-education/claude-code-basics"
+    },
+    {
+      "source": "/claude-education/cowork",
+      "destination": "/claude-education/routines-schedules"
+    },
+    {
+      "source": "/claude-education/optimal-setup",
+      "destination": "/claude-education/overview"
+    },
+    {
+      "source": "/use/connect-hermes",
+      "destination": "/use/connect-other-clients"
+    }
+  ]
 }

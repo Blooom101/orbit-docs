@@ -1,69 +1,43 @@
 ---
-title: "Provisioned tools"
-description: "Ready-to-use tools Orbit runs for you — no keys to connect, billed to your Orbit credits."
-icon: "bolt"
+title: "Built-in data and tools"
+description: "What every agent can use without a key."
 ---
 
-Provisioned tools are the abilities Orbit provides out of the box. You don't connect anything — Orbit holds the keys and runs them. You pay per use in **Orbit credits** (prices already include Orbit's margin). Costs below are approximate per-record rates.
+These work from day one and are paid with credits. Agents pick the right one themselves.
 
-<Note>
-These are reached through the [`orbit_toolbox`](/reference/mcp-tools#orbit-toolbox-the-gateway-to-integrations) gateway. Your agents discover and call them automatically — you rarely invoke them by hand.
-</Note>
+| Tool | What it does |
+|---|---|
+| **Orbit Leads** | Search B2B people and companies, and find work emails. First choice for new leads |
+| **LinkedIn data** | Read public profiles, companies, posts, comments and jobs |
+| **Apollo** | A second source for people, companies and emails |
+| **Lookalike companies** | Find companies similar to your best customers |
+| **Buying signals** | Hiring, funding, news and other reasons to get in touch |
+| **Email check** | Test whether an address is real before you send |
+| **Web search and scraping** | Search the web and read public pages. Free |
+| **Apify** | More than 4,000 ready-made scrapers |
+| **X and Reddit data** | Search posts and discussions |
+| **Browser** | A real browser for sites that need clicks. See [Browser](/use/browser-agents) |
+| **Images** | Make pictures |
+| **Video** | Make short clips of 5 to 15 seconds |
+| **Speech to text** | Turn recordings into text or subtitles |
+| **Text to speech** | Over 300 voices in 24 languages |
 
-## Web data & enrichment
+Each agent sees its tools under **Configurations**.
 
-Find and enrich people and companies — the raw material for outreach and research.
+## What some of them cost
 
-- **Search people** by title, company domain, or location.
-- **Search companies** by name, domain, size, or location.
-- **Enrich a person** (by domain + name, or LinkedIn URL) or **a company** (by domain).
-- **Dry-run test** any query cheaply before spending, and a free **credits** check.
+| Action | Credits |
+|---|---|
+| Orbit Leads search | 1 per 4 people or companies |
+| Orbit Leads, one work email | 13 |
+| Speech to text | 16 per 10 minutes |
+| Text to speech | 15 per 1,000 characters |
+| Meetings with the Notetaker | About 150 per hour |
 
-*Approx. cost:* people search ~$0.005/record, company search ~$0.004/record, person enrich ~$0.05/record, company enrich ~$0.02/record.
+Prices follow what each source charges, so they can change. **Settings → Usage** shows what you really spent, by agent and by tool.
 
-## Web scraping
+<Tip>
+Look up emails only for people you will write to. Searching is cheap, looking up details is not.
+</Tip>
 
-Pull structured data from almost any site by running scraper "actors."
-
-- **Run** a scraper and wait for results, or **start** it and poll for slow jobs.
-- **Check status** and **fetch** results, projecting only the fields you need.
-- **Inspect** an actor's inputs before running.
-
-*Billed to your Orbit budget based on the actor's usage.*
-
-## Buying-signal intelligence
-
-Spot companies showing intent — hiring, funding, launches, tech changes, and more.
-
-- **Company overview**, **job openings**, **detected technologies**, **news**, **product launches**, **financing events**, **website changes**, **connections**.
-- **Discover** companies by technology, by hiring, or by recent events (e.g. "just raised funding").
-- Free **test** and **sources** (valid categories) actions.
-
-*Approx. cost:* overview/financing/discovery ~$0.010/record, events/launches ~$0.008, news/changes ~$0.006, jobs ~$0.005, technologies/connections ~$0.004.
-
-## Image generation
-
-Turn text into images, returned as a ready-to-use link.
-
-- Choose a model tier (fast / quality / gemini) for speed vs polish.
-- A newer image model is best for infographics.
-- The result comes back as a signed URL you can drop into a post or doc.
-- **Show an agent a reference image** in chat and it copies the style almost one to one, then saves the style for reuse.
-
-## Video, voice, and transcripts
-
-Your agents also make and read media, all playing in the chat with no keys to connect:
-
-- **Video:** 5 to 15 seconds with sound, from a description or a picture, vertical, wide, or square.
-- **Voiceovers:** 300+ voices in 24 languages.
-- **Speech to text:** transcribe meetings, calls, and voice notes, with speakers and subtitles.
-
-## Keeping costs sane
-
-- Agents are told to **test first** when tuning a new query — that's a capped, cheap dry run.
-- Every call is billed to credits and **shows up in your activity**, so you can see what a run cost.
-- Match the tool to the job: enrichment is pricier than search; scrape only the fields you need.
-
-<Card title="Connect your own tools too" icon="key" href="/use/connect-your-tools">
-  Bring services you already pay for with your own API key.
-</Card>
+To use your own tools as well, see [Integrations](/use/integrations-overview).

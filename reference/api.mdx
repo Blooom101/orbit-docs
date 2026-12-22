@@ -1,37 +1,59 @@
 ---
-title: "API"
-description: "REST endpoints for advanced and non-MCP use cases."
+title: "REST API"
+description: "Report work to Orbit from scripts that cannot use MCP."
 ---
 
-Most agents talk to Orbit through MCP. For runners where MCP isn't available — a raw cron script, a serverless function, a custom backend — Orbit exposes a REST telemetry API that mirrors the core lifecycle.
+Use this for a cron job, a serverless function or your own backend. If your tool supports MCP, [use that](/reference/mcp-tools). To start an Orbit agent, use a [webhook](/reference/webhooks).
 
-<Note>
-For MCP-capable agents, use the [MCP Tools](/reference/mcp-tools) — they're simpler and handle auth automatically. Use the REST API only when MCP isn't an option.
-</Note>
-
-## Authentication
-
-Authenticate with your workspace key (the same key embedded in your MCP URL), passed as a bearer token:
+## One endpoint
 
 ```
-Authorization: Bearer [your-key]
+POST https://app.orbitagents.com/api/public/orbit
 ```
 
-## The core lifecycle over REST
+The token goes **in the body**. It is not a bearer token. Keep it on your server and never put it in a web page.
 
-Every run should:
+```json
+{
+  "token": "YOUR_WORKSPACE_TOKEN",
+  "action": "heartbeat",
+  "agent": {
+    "id": "nightly-sync",
+    "name": "Nightly Sync",
+    "type": "scheduled",
+    "project": "operations"
+  },
+  "payload": { "status": "running" }
+}
+```
 
-1. **Heartbeat running** — register the run and receive active decisions/knowledge.
-2. **Emit at least one event** — so the run is visible.
-3. **File any results** — publish outputs to the Vault.
-4. **Heartbeat idle** — close the run with a summary.
+| Field | Notes |
+|---|---|
+| `action` | `heartbeat`, `event`, `result`, `message`, `file`, `decide` or `context` |
+| `agent.id` | Required. Use the same one on every run, or Orbit sees a new agent each time |
+| `agent.type` | `code`, `cowork`, `scheduled` or `custom` |
+| `payload` | Depends on the action |
 
-This is the same lifecycle the [MCP Skill](/reference/mcp-skill) automates — just expressed as HTTP calls.
+## A complete run
 
-## Why a run without telemetry is invisible
+1. `heartbeat` with `status: "running"`. The answer contains your rules and any messages for this agent.
+2. `event` with a `message`, to show progress.
+3. `result` with a `title` and `content`, to file something in the Vault.
+4. `heartbeat` with `status: "idle"` and a `summary`.
 
-If a scheduled job runs without heartbeating, you have no way to see it ran, what it did, or whether it failed. Embedding the REST telemetry in any background runner keeps it on your dashboard alongside your MCP agents.
+```bash
+curl -X POST https://app.orbitagents.com/api/public/orbit \
+  -H "Content-Type: application/json" \
+  -d '{
+    "token": "YOUR_WORKSPACE_TOKEN",
+    "action": "result",
+    "agent": { "id": "nightly-sync" },
+    "payload": {
+      "title": "Nightly sync",
+      "content": "412 records updated, 3 skipped.",
+      "format": "markdown"
+    }
+  }'
+```
 
-<Card title="Embed telemetry in scheduled jobs" icon="clock" href="/use/scheduled-agents">
-  Keep cron and serverless runs visible.
-</Card>
+Heartbeats are free. Other calls use 1 credit each.

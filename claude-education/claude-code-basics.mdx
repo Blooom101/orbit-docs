@@ -1,42 +1,41 @@
 ---
-title: "Getting things done with Claude"
-description: "How to have Claude actually do work on your computer — not just chat about it."
+title: "Let Claude do the work"
+description: "How to work with Claude when it can act, not only answer."
 icon: "terminal"
 ---
 
-There's a version of Claude that doesn't just answer questions — it rolls up its sleeves and does the work: organizing files, building simple tools, fixing things, editing documents. It's called **Claude Code**, but you talk to it in plain English just like a chat.
+Claude Code and Cowork can change files and use tools for you. You describe the result in plain English and approve the steps.
 
-## What it actually is
+## A good first task
 
-Regular Claude *talks*. This version *acts*. You tell it what you want, and it goes and does it on your computer (or in the cloud), showing you each step and asking before anything important.
+> Go through this folder of receipts and make a summary of what I spent, by category.
 
-You don't need to know how to code. You describe the outcome; Claude figures out the how.
+Small, real, and easy to check.
 
-## How a session feels
+## How a session goes
 
-1. **You ask for something real and specific.** "Sort these invoices into folders by month." "Build me a simple page that collects emails."
-2. **Claude looks around first.** It checks what's there before doing anything.
-3. **It shows you a plan** for anything bigger than a one-liner. You can redirect it.
-4. **It asks permission** before changing things ([more on that here](/claude-education/permissions)).
-5. **It proves the work** — shows you the result so you can confirm it's right.
+1. You say what you want.
+2. Claude looks at what is there.
+3. For bigger jobs, it shows you a plan. Change it now, not later.
+4. It asks before it changes something.
+5. You check the result.
 
-## A good first thing to try
+## Permissions
 
-Pick something small and real that you'd normally do by hand:
+When Claude asks, you can allow it once, always allow it, or say no. Saying no breaks nothing, and Claude tries another way.
 
-> "Go through this folder of receipts and make me a simple summary of what I spent, grouped by category."
+- **New or risky task:** approve step by step.
+- **Something you have done many times:** let it run with fewer questions.
+- **Orbit tools:** choose **Always allow**, or it stops at every check-in.
 
-Watch how it works, approve the steps, and you'll quickly get a feel for it.
+Never always-allow deleting, sending or paying.
 
-## With Orbit connected
+## On your computer or in the cloud
 
-Two nice things happen automatically:
+On your computer, Claude can use your files, but the computer has to stay on. In the cloud it keeps going when you close the laptop, and works on a copy.
 
-- **It already knows your rules.** Before it starts, it reads the decisions you've set — so it doesn't do something you've already said not to.
-- **It saves what it did.** When it's done, a short summary lands in your Vault. Your next session (or tomorrow's you) can see what happened and build on it.
+## If Claude writes code for you
 
-So it's not a one-off helper that forgets — it's part of a system that remembers.
+Ask for changes in a separate copy, a branch and pull request, and look before they go live:
 
-<Card title="Next: shortcuts & skills" icon="slash" href="/claude-education/commands">
-  Teach Claude once, reuse it forever.
-</Card>
+> Make this change on a branch and show me before anything goes live.

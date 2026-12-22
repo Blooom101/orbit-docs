@@ -1,70 +1,49 @@
 ---
 title: "Troubleshooting"
-description: "Real problems and how to fix them."
+description: "Quick fixes for the most common problems."
+icon: "wrench"
 ---
 
-The most common issues connecting agents to Orbit, and how to solve each one.
+<AccordionGroup>
+  <Accordion title="My agent did not run">
+    Check three things: the agent or workspace is not paused, you have credits left, and its account is still connected. The reason is usually shown on the agent.
+  </Accordion>
+  <Accordion title="The run stopped before it was done">
+    It probably reached a [run limit](/use/pause-agent#run-limits). Reply **continue** in the agent's chat. If this happens often, split the job or raise the limit.
+  </Accordion>
+  <Accordion title="No messages are going out">
+    1. Look under **Inbox → Waiting for you**. They may be waiting for your yes.
+    2. The account may have reached its [sending limit](/reference/messaging-limits).
+    3. LinkedIn outreach goes out in the morning and early afternoon of your workspace's time zone, unless you changed it.
+    4. After someone accepts an invite, the first message waits about an hour.
+  </Accordion>
+  <Accordion title="A conversation agent does not answer">
+    It may still be in **Test**. Switch it to **Live** and check that the account is picked. If you wrote to the person yourself, you took over that conversation.
+  </Accordion>
+  <Accordion title="An account says Reconnect">
+    The service signed Orbit out. Open **Accounts** and sign in again. Agents continue after that.
+  </Accordion>
+  <Accordion title="The agent gets facts about my business wrong">
+    Correct the document under **Brain → Personalization**. If you only correct it in chat, other agents will not know. Check **Global context** to see what they receive.
+  </Accordion>
+  <Accordion title="The agent ignores an instruction">
+    Look for an older rule that says the opposite, and remove it. See [Rules and instructions](/concepts/decisions).
+  </Accordion>
+  <Accordion title="I am using too many credits">
+    Open **Settings → Usage** and find the agent that costs most. Put it on **Normal** or run it less often.
+  </Accordion>
+  <Accordion title="The Notetaker did not join">
+    You need at least 150 credits. The call must be on a connected calendar with a meeting link in it, and Zoom calls need Zoom connected. For a call you started without a calendar event, paste the link.
+  </Accordion>
+  <Accordion title="Claude or ChatGPT cannot see Orbit">
+    Check that the connector is switched on in that chat. If you made a new link in Orbit, the old one no longer works, so add the new one. Viewers have no link.
+  </Accordion>
+  <Accordion title="A tracker row disappeared">
+    Open the tracker, then **More → Deleted rows**. Rows are kept for 30 days.
+  </Accordion>
+  <Accordion title="The app does not open on my office network">
+    Some company networks block newer sites. Try [app.orbitagents.com](https://app.orbitagents.com) on your phone's connection. If it works there, ask your IT team to allow it.
+  </Accordion>
+</AccordionGroup>
 
-## My agent or session isn't appearing on the dashboard
-
-**Likely causes:**
-
-- The agent never called `orbit_heartbeat`. It must heartbeat at least once to register.
-- The `agent.id` changes between runs, so each run looks like a new agent.
-- The MCP URL is wrong or the connection failed silently.
-
-**Fix:** Confirm the agent calls `orbit_heartbeat` on start, uses a stable `agent.id`, and has the correct MCP URL from **Settings → MCP**.
-
-## My agent isn't appearing as an Orbit
-
-**Likely causes:**
-
-- The agent never called `orbit_declare`. It must declare itself at least once to register.
-- The `agent.id` changes between runs, so each run looks like a new agent.
-- The MCP URL is wrong or the connection failed silently.
-
-**Fix:** Tell the agent to declare itself. 
-
-## I'm getting authentication errors
-
-**Likely causes:**
-
-- The MCP URL is missing or malformed.
-- The workspace key in the URL is wrong or was rotated.
-
-**Fix:** Re-copy your MCP URL from **Settings → MCP**. If you recently rotated your key, update it everywhere the old one was used.
-
-## My MCP connection keeps dropping
-
-**Likely causes:**
-
-- A network or proxy issue between your tool and Orbit.
-- The tool's MCP client timing out.
-
-**Fix:** Check your network, confirm the tool supports long-lived MCP connections, and re-add the server. If it persists, capture the error and contact support.
-
-## My results aren't showing in the Vault
-
-**Likely causes:**
-
-- The agent called `orbit_result` with empty content.
-- It's filing into a different project than the one you're viewing.
-- You haven't installed the skill so the agent doesn't know how to use Orbit properly. 
-
-**Fix:** Make sure `orbit_result` includes real content and the agent's project matches where you're looking.
-
-## I think my MCP URL leaked
-
-Your MCP URL is your key. If it's exposed:
-
-1. Go to **Settings → MCP** and rotate the key.
-2. Update every agent that used the old URL.
-3. The old URL stops working immediately.
-
-## Still stuck?
-
-Reach out via [The Inside](https://orbitagents.com) community or contact the team directly with the exact error message.
-
-<Card title="Frequently asked questions" icon="circle-question" href="/help/faq">
-  The questions users ask most.
-</Card>
+Still stuck? Open **Settings → Support**, or ask in the [community](/help/community).

@@ -1,40 +1,34 @@
 ---
 title: "Workflows"
-description: "Describe a workflow and Orbit builds a chain of agents, each one working on the previous one's output."
-icon: "diagram-project"
+description: "Several steps, in order, that start on their own."
+icon: "diagram-next"
 ---
 
-A workflow is a **chain of agents** wired together so each one works on the previous one's output. Instead of one agent doing one job, a chain runs end to end, research feeding a writer, which feeds a publisher, all sharing one [Brain](/concepts/knowledge) and governed by your [decisions](/concepts/decisions).
+Use a workflow when the same steps should happen in the same order every time. Each workflow is an agent on your **Agents** page, with a **Workflow** tab where you see the steps.
 
-<Note>
-Workflows were previously called "automations" and built on the chains canvas. Same idea, now with a chat builder and a cleaner canvas.
-</Note>
+## Build one
 
-## Two ways to build one
+Add a **Workflow** from Discover and describe it in its chat:
 
-- **Just describe it in chat.** At the bottom of the canvas, say what you want ("every Monday find 20 SaaS founders and email me a summary"). Orbit plans 1 to 5 mini agents, picks their tools, decides when it starts and where the result goes, and you press **Build it**.
-- **Use the canvas.** Link agents yourself when you want fine control.
+> When a new row lands in my webinar tracker, research the company, wait one day, then draft an email.
 
-## The pieces
+It draws the steps. Change them in chat or on the canvas. If an edit was wrong, undo it.
 
-- **Start cards** fire the workflow: by hand, on a schedule, or from a webhook.
-- **Mini agents** are the steps: one instruction each, a chosen set of tools, and a cap on tool calls.
-- **End cards** send the result where it belongs: a Vault report, Telegram, email, or a signed webhook.
+## What starts it
 
-## Running and watching
+- a schedule
+- a new message on a connected account
+- a new row in a tracker
+- a webhook from another app
+- you, by pressing Run
 
-- **A grid of every workflow** is the main view, with each schedule written in plain words.
-- **Test runs** and a **run log** let you prove a chain works before you trust it.
+## Steps
 
-## Why this is the unlock
+- **An agent**, which gets what the step before produced.
+- **Wait**, for minutes, hours or up to 30 days.
 
-Single agents are useful. Chained agents are a *company*. A lead-sourcing agent hands enriched leads to an outreach agent, a research agent hands findings to a content agent. Each step builds on the last, nothing is re-derived, and the whole chain reads from the same Brain and obeys the same decisions.
+You can test a single step before you switch the workflow on.
 
-<CardGroup cols={2}>
-  <Card title="Build one with Chat" icon="sparkles" href="/concepts/chat">
-    Describe the outcome; Orbie wires the chain.
-  </Card>
-  <Card title="Agents calling agents" icon="code-branch" href="/reference/webhooks">
-    Webhooks and sub-agents for connecting anything.
-  </Card>
-</CardGroup>
+## Workflow or single agent?
+
+If one agent can do the whole job in one go, use one agent. It is simpler and costs less. Choose a workflow when steps need different agents, or time must pass between them.

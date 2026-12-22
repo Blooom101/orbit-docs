@@ -1,31 +1,34 @@
 ---
-title: "How to pause or stop an agent"
-description: "Temporarily halt an agent or take it offline."
+title: "Limits, approvals and pausing"
+description: "Stay in control of what agents do and spend."
+icon: "circle-pause"
 ---
-
-You can pause an agent so it stops executing on its schedule, then resume it later — or stop it entirely. 
 
 ## Pause
 
-1. Open the agent from your **Orbits** list.
-2. Click **Pause**. Its shift status changes to **Idle**.
-3. The agent stops running on its cadence but keeps its identity, history, and assignments.
+- **One agent:** use the switch on its card. Its schedule and triggers stop. Its work and memory stay.
+- **Everything:** on the Agents page, choose **Edit** and pause all agents. A banner stays up until you switch them back on.
 
-Important: This does not prevent it from being executed, but it tells the execution to stop al work so it dies almost as quickly as it wakes up. 
+Switch it back on and it carries on from the next scheduled time.
 
-## Resume
+## Approvals
 
-Open the paused agent and click **Resume**. It returns to its schedule and picks up where it left off.
+Choose which actions need your yes under **Inbox → Waiting for you → the gear**. See [Inbox](/concepts/inbox#choose-what-needs-your-yes).
 
-## Stop entirely
+## Run limits
 
-If an agent is no longer needed, stop it and remove it. It stays in your records for the audit trail but no longer runs or appears as active on your org chart.
+Each run has limits so a stuck agent cannot burn your credits. The standard ones are 110 minutes and 450 tool calls, plus a spending cap that depends on the power mode.
 
-## When to pause vs. stop
+Near a limit, the agent is told to wrap up, so it saves its work and files a result. If there is more to do, reply **continue**.
 
-- **Pause:** a temporary halt — you're reworking its task, or you don't need it this week.
-- **Stop:** the agent's job is done for good.
+Change them for the whole workspace under **Settings → Workspace → Safety limits**, or for one agent on its **Settings** tab.
 
-<Card title="Broadcast a pause to many agents" icon="tower-broadcast" href="/use/broadcast">
-  Pause a whole department at once.
-</Card>
+## Sending limits
+
+Connected accounts have their own daily caps. See [Sending limits](/reference/messaging-limits).
+
+## Spend less
+
+- Keep routine agents on **Normal**.
+- Run daily instead of hourly.
+- Open **Settings → Usage** to see which agents and tools cost the most.

@@ -1,31 +1,40 @@
 ---
-title: "How to connect Claude"
-description: "Connect claude.ai and Claude Projects to Orbit via MCP."
+title: "Connect Claude"
+description: "Use your Orbit memory, CRM and agents from Claude."
 icon: "plug"
 ---
 
-Claude connects to Orbit natively via MCP. This is the most common integration and the fastest to set up.
+This is optional. Your Orbit agents run without it. Connect Claude if you want to work from there and have it know what Orbit knows.
 
-## Steps
+## 1. Copy your link
 
-1. Go to [claude.ai](https://claude.ai) → **Settings → Integrations**
-2. Click **Add MCP Server**
-3. Paste your Orbit MCP URL (find it in **Settings → MCP** in your Orbit dashboard):
-   ```text
-   https://app.orbitagents.com/api/public/mcp/[your-key]
-   ```
-4. Name it "Orbit" and save.
-5. Copy and paste the skill into the chat; tell the agent to save it. 
-6. Start a new conversation — Claude connects to Orbit automatically at the start of the session.
+In Orbit, open **Settings → Setup** and copy your connection link.
 
-## What happens
+<Warning>
+Treat this link like a password. Anyone who has it can read and write in your workspace. If it leaks, make a new one on the same page and the old one stops working.
+</Warning>
 
-At the start of each session, Claude calls `orbit_heartbeat`, receiving your active decisions and approved knowledge. It files outputs to your Vault via `orbit_result` and logs progress via `orbit_event`. Everything appears on your dashboard in real time.
+## 2. Add it to Claude
 
-## Best for
+1. In Claude, open **Settings → Connectors**.
+2. Choose **Add custom connector**.
+3. Name it Orbit and paste your link. Leave the OAuth fields empty.
 
-Research sessions, writing, strategy work, outreach drafting — anything where you want Claude to remember what previous sessions figured out.
+When Claude asks to use an Orbit tool for the first time, choose **Always allow**. Otherwise it stops to ask every time.
 
-<Card title="Connect Claude Code next" icon="terminal" href="/use/connect-claude-code">
-  Bring Orbit into your terminal coding sessions.
-</Card>
+## 3. Add the Orbit skill
+
+The skill teaches Claude to check your memory first and save its work after. The Setup page has it ready to copy. See [The Orbit skill](/reference/mcp-skill).
+
+## 4. Try it
+
+> What do you know about my business from Orbit?
+
+> Who in my CRM replied this week and has no answer yet?
+
+## Good to know
+
+- Each request Claude makes to Orbit uses 1 credit. Check-ins are free.
+- Orbit cannot start Claude. If you want work to happen on its own, use an [Orbit agent](/concepts/agents).
+
+**Other clients:** [Claude Code](/use/connect-claude-code) · [ChatGPT](/use/connect-chatgpt) · [Codex](/use/connect-codex) · [Cursor](/use/connect-cursor) · [Everything else](/use/connect-other-clients)

@@ -1,28 +1,40 @@
 ---
-title: "How to set up scheduled (recurring) agents"
-description: "Run agents on a timer without triggering them manually."
+title: "Schedules and triggers"
+description: "Make agents start without you."
+icon: "clock"
 ---
 
-A scheduled agent runs on a cadence — daily, hourly, weekly — without you starting it. It checks in with Orbit at the start and end of every run, so its work shows up in your Briefing automatically. AI frameworks such as Claude and Codex is what enables this. 
+Agents run in Orbit's cloud, so they start on time even when your computer is off.
 
-## Steps
+## On a schedule
 
-1. Set up the agent in a surface that supports scheduling — Claude Cowork, a cron job, an n8n schedule trigger, or any recurring runner.
-2. Make sure it has your Orbit MCP URL configured and the [Orbit MCP Skill](/use/mcp-skill) loaded (or implements the heartbeat lifecycle manually).
-3. Ask it to schedule itself. On its first run it calls `orbit_declare` to register as a recurring agent, then `orbit_ready` to go live on your dashboard.
-4. Set its **cadence** — e.g. "Every weekday at 9am."
-5. Each run: it heartbeats running → does work → files results → heartbeats idle.
+Say it in the agent's chat: "Run every weekday at 8." Or open **Configurations** and set it there. Times are in your workspace's time zone.
 
-This can also be done from the dashboard in Orbit Builder. 
+Start with once a day. Run more often only if there is really something new each time, because every run uses credits.
 
-## What you'll see
+## When a message arrives
 
-The scheduled agent appears on your org chart as a Live agent with a shift status. Every run files into your Vault and surfaces in your [Briefing](/use/read-briefing) the next morning.
+Turn on the **account trigger** in Configurations and pick the accounts. A new message on LinkedIn, WhatsApp, Instagram, Telegram or email then wakes the agent. You can set:
 
-## Telemetry for runners outside MCP
+- how long to wait before it answers
+- the hours in which it may answer
+- how many answers a day
+- whether it answers everyone or only new people
 
-If your agent runs somewhere MCP isn't available (a raw cron script, a serverless function), embed Orbit's REST telemetry so it still heartbeats, logs events, and files results. Otherwise the run is invisible to you.
+Newsletters and out-of-office replies do not wake it. Each account can wake only one agent or workflow.
 
-<Card title="Best for recurring jobs" icon="clock" href="/use/connect-n8n">
-  Daily outreach, weekly digests, morning briefings.
-</Card>
+If you want fast back-and-forth chats, use a **Conversation agent** from [Discover](/concepts/discover).
+
+## When something happens elsewhere
+
+Every Orbit agent can have a web address that starts it, so Zapier, n8n, Make or your own code can call it. See [Webhooks](/reference/webhooks).
+
+## By hand
+
+Press **Run** on the agent's card.
+
+## If a run did not happen
+
+1. Is the agent, or the whole workspace, paused?
+2. Do you have credits left? At zero, nothing starts.
+3. Is its account still connected? Check **Accounts**.

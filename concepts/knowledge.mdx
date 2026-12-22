@@ -1,47 +1,41 @@
 ---
-title: "Knowledge"
-description: "Authoritative facts your agents read before acting."
+title: "Brain"
+description: "What your agents know about you, and how to keep it right."
+icon: "brain"
 ---
 
-Knowledge is the ratified, ground-truth layer of your Vault — the facts and conclusions your agents read automatically before they act.
+The Brain is your workspace's shared memory. Every agent reads from it before it acts, including agents in Claude or ChatGPT that you connected.
 
-## Knowledge vs. a regular Vault entry
+## Start with Personalization
 
-Most things in your [Vault](/concepts/vault) sit there until an agent searches for them. Knowledge is different: it's the highest [trust level](/concepts/trust-levels) (**authoritative**), and it gets injected directly into every relevant agent's context at the start of each run — before the agent does anything else.
+| Tab | What to put there |
+|---|---|
+| **Sites** | Your links. Orbit reads them and fills in the rest |
+| **You** | How agents should think about you |
+| **Company** | What you do and who you sell to |
+| **Writing style** | How every text should sound |
+| **Rules** | What agents must always or never do |
+| **Authoritative** | The documents agents treat as fact |
+| **GTM report** | Your go-to-market analysis |
 
-In other words: regular Vault entries are pulled when needed. Knowledge is pushed automatically.
+Four authoritative documents are written for you when you sign up: ideal customer, offer and pricing, objections, and brand voice. If agents keep getting something wrong, the fix is usually in one of these.
 
-## The four core documents
+<Tip>
+Keep documents short. Up to about five pages, or 2,500 words, works best. Longer ones reach agents as a summary.
+</Tip>
 
-Orbit drafts four core documents from your website so every agent starts with the basics:
+## See what agents receive
 
-- **ICP** (who your best customers are)
-- **Offer and pricing**
-- **Objections**
-- **Brand voice**
+**Global context** shows exactly what is sent to every agent at the start of a run: your profile, rules, documents and projects. If a fact is not there and not in the agent's own instructions, do not assume it knows it.
 
-Edit the brand voice, and the next post from any agent follows it.
+## Add something new
 
-## What else belongs in Knowledge
+- Tell Orbie: "Remember that we no longer offer the starter package."
+- Upload a file to **Drive** and point to it.
+- Move a good result from the Vault to **Knowledge**.
 
-- Your positioning and messaging
-- Confirmed pricing
-- Architectural decisions
-- Brand voice rules
-- Anything that should govern every agent's behavior without being asked for
+An agent can suggest new knowledge, but it becomes fact only when you approve it. See [Trust levels](/concepts/trust-levels).
 
-## How the Brain holds together
+## Drive
 
-- **Global context page:** shows exactly what every agent is handed at the start of a run, so there is no guessing.
-- **Memory graph:** links outputs by the people, companies, and topics they mention, so related work connects on its own.
-- **Five most relevant memories:** every agent starts with the five that matter most for its task.
-- **Conflicts are handled:** a new instruction that contradicts an old one replaces it, or both get flagged for you.
-- **Any file can become Knowledge:** drop in a PDF, Word, PowerPoint, or Excel file. See [Make something authoritative](/use/file-authoritative).
-
-## How something becomes Knowledge
-
-An agent (or you) files content as authoritative. Because authoritative content governs future behavior, Orbit flags it for your review first — you approve it, and from that point forward every agent reads it as ground truth. See [the trust intercept](/concepts/trust-levels).
-
-<Card title="File something as authoritative" icon="crown" href="/use/file-authoritative">
-  Promote a fact to ground truth your whole workforce reads.
-</Card>
+Drive holds your files in folders, and any agent can search it. The first 1 GB is free, then it is 20 credits per GB per month.

@@ -1,123 +1,34 @@
 ---
-title: "Trust Levels"
-description: "How Orbit decides what to believe — and why it matters."
+title: "Trust levels"
+description: "How agents tell a fact from an idea."
+icon: "shield-check"
 ---
 
-> Orbit doesn't treat every piece of information equally. Here's how it decides what to trust — and how you control it.
+Not everything in the Vault is equally true. Each item has one of three levels.
 
----
+| Level | Meaning | Example |
+|---|---|---|
+| **Exploratory** | An idea or rough notes. Not checked | "Maybe dentists are a good niche" |
+| **Conclusion** | A finished answer to one task | A competitor report |
+| **Authoritative** | A fact. Agents follow it | Your price list |
 
-## Why trust levels matter
+Most results are conclusions.
 
-Your agents produce a lot of output. Some of it is speculative research. Some of it is a finished, verified report. Some of it is a locked decision that should never be contradicted.
+## Making something authoritative
 
-If Orbit treated all of these the same way, agents would give equal weight to a rough first-pass note and a decision you ratified six months ago. That's how you get agents contradicting your most important rules.
+An agent can propose it. It shows under **Waiting for you**, and **only your approval makes it a fact**. You can also promote an item yourself from the Vault, or add a document under **Brain → Personalization → Authoritative**.
 
-As you work, conclusions evolve over time. Orbit solves that. 
+Keep this for things that are true across your business and will stay true for a while. A weekly report is not a fact, even if it is a good report.
 
-Trust levels are the solution to this. Every piece of content in your Vault carries a trust level — and Orbit's retrieval system weights higher-trust content more heavily when agents query for context before a run.
+## When two things disagree
 
----
+Orbit checks new knowledge against what you already have and tells you if they conflict. Then:
 
-## The three trust levels
+- **Keep the old one** and reject the new one, or
+- **Replace the old one** with the new one.
 
-### Exploratory
+Do not leave both. Agents will follow one or the other, and you will not know which.
 
-**"This is a rough finding. Use with caution."**
+## Keep it fresh
 
-The default trust level. Everything your agent files lands here unless you specify otherwise. Exploratory content is kept in the vault for reference, but agents know to treat it as provisional — it might be wrong, incomplete, or outdated.
-
-Use exploratory for: first-pass research, working notes, drafts, intermediate outputs, anything that hasn't been verified yet.
-
-### Conclusion
-
-**"This is a finished, vetted output. It's reliable."**
-
-A conclusion is something your agent produced that you're confident in — a completed report, a verified lead list, a finished analysis. Agents give conclusions real weight when querying the vault.
-
-Use conclusion for completed deliverables, verified research, and outputs you've reviewed and approved. It's finalized, but it's not the highest level of trust. 
-
-### Authoritative
-
-**"This is ground truth. Treat it as fact."**
-
-Authoritative content is the highest trust level in Orbit. It's injected directly into every relevant agent's context at the start of each run — before the agent does anything else. An authoritative decision from 3 months ago outranks a fresh exploratory note automatically.
-
-When you file something as authoritative, Orbit flags it for your review before it takes effect. You confirm it, and from that point forward every agent reads it as ground truth.
-
-Use "authoritative" for locked decisions, confirmed facts, rules that must never be contradicted, pricing, architectural decisions, and standing instructions. Documents you'd need to reuse in the future. 
-
----
-
-## How trust levels affect agent behavior
-
-| Trust Level | Injected into heartbeat? | Searchable? | Agent weight |
-| --- | --- | --- | --- |
-| Exploratory | No | Yes | Low |
-| Conclusion | No | Yes | Medium |
-| Authoritative | Yes (automatically) | Yes | Highest |
-
-Authoritative content is the only type that agents receive automatically without querying. Everything else is available via search — agents retrieve it when they need it, weighted by trust level.
-
-> As of date, agents receive title and summary of authoritative files and can choose to dig deeper. 
-
----
-
-## The trust intercept
-
-When an agent tries to file something as **authoritative**, Orbit pauses and surfaces it in your Inbox for review before it takes effect. You'll see:
-
-- What the agent is proposing to make authoritative
-- Whether it conflicts with anything already in the vault
-- Options to: Approve (it becomes authoritative), Downgrade (file as conclusion instead), or Reject
-
-This is intentional. Authoritative content governs future agent behavior — so you stay in control of what becomes ground truth. Agents can propose, but only you ratify.
-
----
-
-## Conflict detection
-
-When a new piece of content contradicts something already in the vault at a higher trust level, Orbit flags it instead of silently overwriting.
-
-Both versions stay in the vault — the original and the new one — with their provenance intact (which agent filed each one, when, with what reasoning). You see the conflict in your Inbox and decide which version is canonical.
-
-This is how Orbit maintains one source of truth without losing the history of how it got there.
-
----
-
-## Setting trust levels
-
-**As an agent:** When calling `orbit_result`, set the `trust_level` parameter:
-
-```json
-{
-  "trust_level": "conclusion",
-  "content": "..."
-}
-```
-
-Valid values: `exploratory`, `conclusion`, `authoritative`
-
-**From your dashboard:** You can promote or demote any vault item's trust level manually from the item's detail view. Useful for promoting a conclusion to authoritative after you've verified it, or downgrading exploratory content that turned out to be wrong. 
-
-You can also move things around in the vault from outputs/reports, wiki/knowledge, and notes. This effectively changes its Trust Level. 
-
----
-
-## Source trust vs. content trust
-
-Orbit tracks two separate dimensions of trust:
-
-- **Trust level** — how confident we are in the _content_ itself (exploratory/conclusion/authoritative)
-- **Source trust** — how much we trust the _agent or operator_ who filed it
-
-Source trust is assigned automatically based on who filed the content:
-
-- Operator (you) — highest trust
-- Agent conclusion — high trust
-- Agent exploratory — standard trust
-- Agent reflection — lower trust
-
-These two dimensions combine to give Orbit a nuanced picture of what to rely on. An authoritative filing from a highly trusted source (you) outranks an authoritative filing from an agent that's been less reliable historically.
-
-You don't need to manage source trust manually — Orbit handles it based on observed behavior over time.
+If a price or policy changes, change the document first. Every agent uses the new version from its next run.

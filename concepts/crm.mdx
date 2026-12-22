@@ -1,42 +1,52 @@
 ---
-title: "CRM: people and deals"
-description: "Every person and every deal your agents touch, in one pipeline your whole team reads and updates."
+title: "CRM"
+description: "People, companies and pipelines that stay up to date on their own."
 icon: "users"
 ---
 
-The CRM is where everyone your agents talk to, and every deal they work, lives in one place. It is built on your [trackers](/concepts/vault), so the people your agents find and message are already here. Nothing to import to get started.
+The CRM fills itself. When an agent finds, writes to, or hears from someone, their card is created or updated.
 
-## The people board
+## The parts
 
-A board of everyone in any tracker, laid out in shared stages: **New, Contacted, Replied, Call booked, Won, Lost.** Drag a card to a new stage and the underlying tracker row updates with it. Agents read the CRM too, so they always know where a person stands.
+- **Pipeline:** a board of stages. Drag people between them.
+- **People:** everyone, as a list.
+- **Companies and clients:** who they work for, and who already pays you. Outreach agents leave your clients alone.
+- **Trackers:** lists your agents keep. See [Trackers and views](/concepts/views).
 
-- **Booked meetings move people to Call booked on their own** (with a connected Gmail or Outlook calendar).
-- **Editable stages:** rename, reorder, add, or remove stages for both people and deals.
-- **Upload contacts from CSV** with column matching, up to 2,000 at a time.
+## Stages move themselves
 
-## The contact card
+| What happens | Stage |
+|---|---|
+| Someone is added | New |
+| They fit your customer profile | Qualified |
+| A message goes out | Contacted |
+| They answer | Replied |
+| A meeting is booked | Call booked |
+| They buy | Won |
+| They are not a fit, or said no | Not applicable |
 
-Open anyone and you get:
+People in **Not applicable** are not contacted again.
 
-- **Overview** with their links and an AI read on them.
-- **Conversations** across every channel (LinkedIn, WhatsApp, email, and the rest) plus a timeline.
-- **Timeline** of everything that happened: stage changes, notes, messages, meetings, deals, and agent tasks.
-- **An owner agent** on every card, so you know who is working the relationship.
+You can have several pipelines, each with its own stages, for example one for outreach, one for incoming conversations and one for clients.
 
-## Deals
+## One card per person
 
-Track value, currency, close date, owner agent, notes, and a lost reason. The top of the board shows **open pipeline, won in the last 30 days, and win rate.** Win a deal and its contact moves to **Won** automatically.
+The same person on LinkedIn, email and WhatsApp is one card, with every address, number and conversation on it. If you find a duplicate, merge it.
 
-## Put your agents on it
+The card also shows tasks, calls, the agent that owns the relationship, and the teammate responsible. An **Orbit** tag marks leads that Orbit brought in, so you can tell them from contacts you imported.
 
-- **Bulk actions:** tick up to 50 people and ask an agent to reach out, follow up, or research them. Orbit workers start at once.
-- Every new lead from a [lead form](/use/lead-forms) or a connected channel lands here with its details.
+## Fill in missing details
 
-<CardGroup cols={2}>
-  <Card title="Catch leads instantly" icon="bolt" href="/use/lead-forms">
-    A new lead gets a reply from your agent in seconds.
-  </Card>
-  <Card title="Every reply in one inbox" icon="inbox" href="/concepts/inbox">
-    The People Inbox and how replies get drafted.
-  </Card>
-</CardGroup>
+If an email or phone number is missing, the card lists the sources that can look it up, cheapest first, with the credits each costs. You choose.
+
+## Work on people
+
+Select one or many people, then **Send to agent** to have an agent write to them, research them, or follow up.
+
+## Bring your contacts
+
+Import a CSV, or connect HubSpot, Pipedrive, Close, Attio or GoHighLevel under [Integrations](/use/integrations-overview).
+
+<Card title="Catch new leads in minutes" icon="bolt" href="/use/lead-forms">
+  Put a form on your site and let an agent reply.
+</Card>

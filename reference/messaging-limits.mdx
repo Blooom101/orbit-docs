@@ -1,47 +1,54 @@
 ---
-title: "Messaging rate limits"
-description: "Per-account send limits for every messaging channel, tuned to each platform's safety thresholds."
-icon: "gauge"
+title: "Sending limits"
+description: "The most Orbit sends from each account, and why."
 ---
 
-Orbit caps how many messages each connected account can **send**, tuned to each platform's own bot-detection thresholds so your accounts stay safe. These are per **connected account**. Reading and listing are not capped here.
+Networks restrict accounts that send too much too fast. Orbit stops before that. The limits are per connected account and apply to agents and to what you send from the Inbox.
 
-<Note>
-These protect *your* accounts. Blasting past a platform's limits is how accounts get flagged or banned — Orbit enforces safe ceilings so your agents can't get you in trouble.
-</Note>
+## LinkedIn
 
-## Social DMs & posting
+| Action | Limit |
+|---|---|
+| Connection invites | 20 a day and 100 in any 7 days |
+| Messages | 50 a day |
+| New conversations | 25 a day |
+| Searches | 40 a day, 15 an hour |
+| Reactions | 60 a day |
+| Comments | 20 a day |
+| Posts | 3 a day |
 
-Per connected account:
+The invite limit is the same for every account, **including Sales Navigator**.
 
-| Channel | Action | Per day | Per hour |
-|---|---|---|---|
-| LinkedIn | Send message | 50 | 10 |
-| LinkedIn | Start chat | 25 | 6 |
-| LinkedIn | Send invite | 20 | 5 |
-| LinkedIn | Create post | 3 | 1 |
-| LinkedIn | Comment on post | 20 | 5 |
-| Instagram | Send message | 40 | 10 |
-| Instagram | Start chat | 15 | 5 |
-| WhatsApp | Send message | 100 | — |
-| X (Twitter) | Send DM | 40 | — |
-| Telegram | Send message | 120 | — |
-| Messenger | Send message | 40 | — |
+Orbit also:
 
-## Email sending
+- leaves a gap of at least 20 seconds between actions
+- warns you above 300 open invites, and withdraws invites nobody answered after 60 days (you can switch that off per account)
+- stops for 48 hours if LinkedIn shows a warning
 
-Per connected mailbox:
+## Other channels
 
-| Mailbox | Per day | Per hour | Note |
-|---|---|---|---|
-| Gmail | 120 | 30 | Replies / triage only — never cold sequences |
-| Outlook | 120 | — | Replies / triage only — never cold sequences |
-| IMAP / SMTP | 100 | — | Replies / triage only — never cold sequences |
+| Channel | Messages | New conversations |
+|---|---|---|
+| WhatsApp | 100 a day, 25 an hour | 25 a day, 8 an hour |
+| Instagram | 40 a day | 10 a day |
+| Messenger | 40 a day, 10 an hour | 10 a day, 3 an hour |
+| Telegram | 120 a day, 30 an hour | 30 a day, 10 an hour |
+| X | 40 a day, 10 an hour | 15 a day, 5 an hour |
+| Gmail and Outlook | 120 a day, 30 an hour | |
+| Other mailboxes | 100 a day, 25 an hour | |
 
-## Why mailboxes are "replies only"
+On Messenger you can only write within 24 hours of the person's last message. That is Meta's rule.
 
-Your personal mailbox isn't built for cold outreach — sending sequences from it risks your domain's reputation and deliverability. Use it for replying and triaging inbound; run cold sequences through a dedicated cold-email tool instead. See the [guardrails](/use/connect-your-accounts#the-guardrails-baked-in).
+Mailboxes you bought for cold email have their own warm-up and daily limit, shown with the mailbox.
 
-<Card title="Connect an account" icon="comments" href="/use/connect-your-accounts">
-  Link your social & email accounts to start.
-</Card>
+## Per person
+
+Outreach sends one person at most 3 messages a day on LinkedIn. The first message can be split into up to 3 short ones. After that the agent waits for an answer, or for the next follow-up. There are up to 5 follow-ups.
+
+A real back-and-forth has no such cap. When someone answers, a conversation agent keeps talking.
+
+Sending the exact same text to different people is refused, because networks treat that as spam.
+
+## When a limit is reached
+
+Nothing is lost. The agent carries on when there is room again. To send more, add another account rather than pushing one harder.

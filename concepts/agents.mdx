@@ -1,25 +1,63 @@
 ---
-title: "Agents (Orbits)"
-description: "Each AI agent has an identity, a role, and a shift status."
+title: "Agents"
+description: "Add them, change them, and see what they did."
+icon: "robot"
 ---
 
-Each AI agent connected to Orbit is called an **Orbit** — a recurring agent with a role, a department, and a permanent identity in your workspace.
+An agent is a worker with one job. It has instructions, tools, a way to start, and a memory of what it did before. Every plan has **unlimited agents**. You pay for the work, not the headcount.
 
-## What every agent has
+## Add an agent
 
-- **A role title** — e.g. "Head of Sales," "Research Analyst," "Content Lead"
-- **A department** — Sales, Marketing, Research, Content, Operations, or custom (retains context shared to that department)
-- **A shift status** — On Shift (actively running), Onboarding (newly connected), Idle (paused or blocked), Live (connected and ready)
-- **A project** — the context bucket it files work into (retains context from the project)
+- **From [Discover](/concepts/discover):** ready-made, with tools and instructions.
+- **From [Chat](/concepts/chat):** describe the job and Orbie builds it.
+- **From your own AI client:** an agent in Claude, Codex or another tool can check in to Orbit. See [Orbit agents and connected agents](#orbit-agents-and-connected-agents).
 
-## Why agents have a persistent identity
+## The agent's page
 
-A Claude chat is ephemeral — it vanishes when you close it. An Orbit is durable. It keeps the same identity and context across every run, accumulating a history of what it produced, what it decided, and when it ran.
+| Tab | What you do there |
+|---|---|
+| **Chat** | Talk to it, give feedback, ask for work |
+| **Insights** | Its results and what it learned |
+| **Activity** | Every run, step by step |
+| **Sequence** | The messages and follow-ups it sends, if it reaches out |
+| **Configurations** | Instructions, tools, schedule, triggers, accounts |
+| **Settings** | Power mode, limits, name and picture |
 
-That persistence is what lets you treat agents like team members instead of disposable sessions: you can assign them roles, hold them to decisions, and review their track record over time.
+Some agents have a tab for their own job instead, such as **LinkedIn**, **Email**, **Lead forms** or **Workflow**. Outreach agents keep their sequence and results there.
 
-Agents appear in your [org chart](/concepts/org-chart), organized by department.
+## Change how it works
 
-<Card title="Add an agent" icon="user-plus" href="/use/add-agent">
-  Connect a new agent and give it a role.
-</Card>
+Tell it in its chat: "From now on, never mention price in the first message." It updates its instructions. You can also edit them yourself under **Configurations**.
+
+Only change what you want different. Short, clear instructions work better than long ones.
+
+## Tools and skills
+
+An agent can use what you give it: built-in data, your accounts, and your [integrations](/use/integrations-overview). You can restrict it to **only the tools you picked**. Skills are playbooks it loads for a kind of work, such as writing cold emails.
+
+## Power modes
+
+| Mode | Good for | Relative cost |
+|---|---|---|
+| **Normal** | Routine work. New agents start here | 1x |
+| **Pro** | Writing and judgement | 5 to 10x |
+| **Max** | Hard or high-stakes work | 10 to 20x |
+
+In Normal you can also choose quick or longer thinking. Pro needs a paid plan and Max needs the $79 step or higher.
+
+## Agents that work together
+
+An agent can hand work to another. A Prospector can pass people to your outreach agent, for example. You can limit which agents it may start. For fixed steps in a fixed order, use a [workflow](/concepts/automations).
+
+## Have Orbie check the work
+
+Turn on **Let Orbie check the work** in Configurations. Orbie compares each run, or each day, with the agent's goal. If something is off, it wakes the agent and tells it what to fix.
+
+## Orbit agents and connected agents
+
+| | Orbit agent | Connected agent |
+|---|---|---|
+| Runs in | Orbit's cloud | Claude, Codex, ChatGPT or another client |
+| Started by | Schedule, trigger, chat, Run button | You, in that client |
+| Can Orbit start it? | Yes | No. It gets your message on its next check-in |
+| Shares memory and CRM | Yes | Yes |

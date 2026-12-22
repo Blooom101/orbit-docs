@@ -1,34 +1,12 @@
 ---
-title: "How to connect Codex"
-description: "Connect OpenAI's Codex CLI to Orbit via MCP."
+title: "Connect Codex"
+description: "Give Codex your Orbit memory."
+icon: "code"
 ---
 
-OpenAI's Codex CLI supports MCP servers. Connect it the same way as Claude Code, and it shares the same Vault as your Claude agents. 
+1. In Orbit, open **Settings → Setup** and find Codex.
+2. Copy the setup shown there and add it to your Codex configuration. It contains your personal link.
+3. Restart Codex.
+4. Paste the [Orbit skill](/reference/mcp-skill) into `~/.codex/AGENTS.md`, so every session checks in and saves its work.
 
-## Steps
-
-Add Orbit to your Codex MCP config:
-
-```json
-{
-  "mcpServers": {
-    "orbit": {
-      "url": "https://app.orbitagents.com/api/public/mcp/[your-key]"
-    }
-  }
-}
-```
-
-Copy and paste the skill into the chat; tell the agent to save it. 
-
-## What happens
-
-Codex reads your active decisions before each coding session and files outputs to the same Vault as your Claude agents. Both tools share one memory — so a decision your Claude agent filed is visible to Codex on its next run, and vice versa.
-
-## Best for
-
-Teams using both Claude and Codex on the same codebase who want consistent architectural context across both tools.
-
-<Card title="Connect n8n" icon="diagram-project" href="/use/connect-n8n">
-  Bring your automations into Orbit.
-</Card>
+Try it: "Search Orbit for our API conventions before you start."

@@ -1,27 +1,18 @@
 ---
-title: "How to connect ChatGPT"
-description: "Connect ChatGPT to Orbit via GPT Actions or the API."
+title: "Connect ChatGPT"
+description: "Give ChatGPT your Orbit memory and CRM."
+icon: "message-bot"
 ---
 
-ChatGPT supports MCP through the GPT Actions framework. You can connect Orbit to a custom GPT, or use it via the OpenAI API with MCP tool support.
+You need a ChatGPT plan that includes Developer Mode, such as Plus or Pro.
 
-## Steps
+1. In Orbit, open **Settings → Setup** and copy your link.
+2. In ChatGPT, open **Settings → Connectors** and turn on **Developer Mode**.
+3. Add a custom MCP server, name it Orbit and paste your link.
+4. In a new chat, switch the Orbit connector on.
 
-1. In your custom GPT configuration, add a new **Action**.
-2. Point the action endpoint at your Orbit MCP URL:
-   ```
-   https://app.orbitagents.com/api/public/mcp/[your-key]
-   ```
-3. Save the GPT.
+To make ChatGPT use Orbit every time, paste the [Orbit skill](/reference/mcp-skill) into a Project's instructions, or into your custom instructions.
 
-## What happens
+Try it:
 
-Your ChatGPT-based agent reads from and writes to the same Vault as your Claude agents — so both tools share decisions and knowledge.
-
-## Best for
-
-Users who split work between Claude and ChatGPT and want both to draw on the same shared memory.
-
-<Card title="Connect Gemini" icon="google" href="/use/connect-gemini">
-  Add Google's Gemini to the same Vault.
-</Card>
+> Look in Orbit for our ideal customer and write three openers for them.

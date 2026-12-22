@@ -1,0 +1,54 @@
+---
+title: "Connect other AI clients"
+description: "Gemini, Perplexity, Hermes, OpenClaw, Manus, n8n and anything that supports MCP."
+icon: "puzzle-piece"
+---
+
+Orbit works with any client that can use a remote MCP server. The steps are the same everywhere:
+
+1. In Orbit, open **Settings → Setup** and choose your client. It shows the exact setup.
+2. Add your link to the client as an MCP server over HTTP. No OAuth is needed.
+3. Add the [Orbit skill](/reference/mcp-skill), so the client checks in and saves its work.
+
+## If your client uses a config file
+
+Most accept this form:
+
+```json
+{
+  "mcpServers": {
+    "orbit": {
+      "transport": "http",
+      "url": "YOUR_ORBIT_LINK"
+    }
+  }
+}
+```
+
+opencode uses its own, in `~/.config/opencode/opencode.json`:
+
+```json
+{
+  "mcp": {
+    "orbit": { "type": "remote", "url": "YOUR_ORBIT_LINK", "enabled": true }
+  }
+}
+```
+
+## Where the skill goes
+
+| Client | Place |
+|---|---|
+| Gemini CLI | `~/.gemini/GEMINI.md` |
+| opencode | `~/.config/opencode/AGENTS.md` |
+| OpenClaw | `~/.agents/skills/orbit/SKILL.md` |
+| Manus | Knowledge |
+| Perplexity | The instructions of a Space |
+
+## n8n
+
+Add an **MCP Client** node with your link. If you only want to start an Orbit agent from n8n, or receive its result, use a [webhook](/reference/webhooks). It is simpler.
+
+## No MCP support?
+
+Use the [REST API](/reference/api).

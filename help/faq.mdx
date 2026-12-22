@@ -1,47 +1,50 @@
 ---
 title: "FAQ"
-description: "The questions people ask about Orbit most often."
+description: "Short answers to common questions."
 icon: "circle-question"
 ---
 
-Orbit makes Claude — and every other agent you run — remember and coordinate. Claude still does the thinking; Orbit gives it shared memory and direction. Orbit sits on top of Claude and other AI frameworks. 
-
-## Does Orbit replace Claude?
-
-No. Orbit makes Claude — and every other agent you run — remember and coordinate. Claude still does the thinking; Orbit gives it shared memory and direction. Orbit sits on top of Claude and other AI frameworks.
-
-## Do I need to be a developer to use Orbit?
-
-No. Connecting Claude takes a few clicks. Most value — decisions, the Vault, the Briefing, the Inbox — needs no code. Developers get extra surface area (MCP tools, the API), but it's not required.
-
-## What tools can I connect?
-
-Claude, Claude Code, Claude Cowork, Codex, Cursor, n8n, ChatGPT, and Gemini today, with more coming. Any MCP-capable tool can connect. See [How to connect your tools](/use/connect-claude).
-
-## How is a decision different from a message?
-
-A [decision](/concepts/decisions) is a standing rule every relevant agent reads on every run. A [message](/use/send-message) is a one-off instruction for the next run. Decisions persist; messages don't.
-
-## What's the difference between a Report, a Note, and Knowledge?
-
-All three live in the [Vault](/concepts/vault). Notes are exploratory/rough. Reports are finished outputs. Knowledge is ratified ground truth that's injected into every relevant agent automatically. The difference is [trust level](/concepts/trust-levels).
-
-## Can two different AI tools share the same memory?
-
-Yes — that's the point. A decision your Claude agent files is visible to your Codex agent, your n8n workflow, and everything else connected to the same workspace.
-
-## What happens if two agents contradict each other?
-
-Orbit detects the conflict and surfaces it in your Inbox instead of silently overwriting. You decide which version is canonical. See [How to handle a conflict](/use/handle-conflict).
-
-## Is my data used to train models?
-
-No. See [Security & privacy](/help/security).
-
-## Can I self-host?
-
-Yes, on request, for enterprise requirements. See [Self-hosted](/reference/self-hosted).
-
-<Card title="Compare Orbit to alternatives" icon="scale-balanced" href="/help/comparisons">
-  Honest comparisons with memory and observability tools.
-</Card>
+<AccordionGroup>
+  <Accordion title="Do I need to be technical?">
+    No. You describe what you want in plain words. Webhooks, the API and MCP are there if you want them.
+  </Accordion>
+  <Accordion title="Do I need Claude or ChatGPT?">
+    No. Agents run in Orbit. You can [connect them](/use/connect-claude) if you like working there.
+  </Accordion>
+  <Accordion title="Does my computer have to be on?">
+    No. Orbit agents run in the cloud.
+  </Accordion>
+  <Accordion title="How many agents can I have?">
+    As many as you like, on every plan. Credits pay for the work they do.
+  </Accordion>
+  <Accordion title="Can I try it for free?">
+    Yes. You get 100 credits to start and 5 every day, with no credit card. To connect your own LinkedIn, mailbox or WhatsApp you need a paid plan.
+  </Accordion>
+  <Accordion title="Will agents send things without asking me?">
+    You decide. Under **Inbox → Waiting for you → the gear**, set messages, emails, posts, comments or meetings to **Ask me first**.
+  </Accordion>
+  <Accordion title="Can my LinkedIn account get restricted?">
+    Automation always carries some risk. Orbit keeps to [careful limits](/reference/messaging-limits), spaces actions out, and stops for 48 hours if LinkedIn warns you.
+  </Accordion>
+  <Accordion title="What happens when my credits run out?">
+    Nothing new starts. Your data stays. Top up, upgrade, or wait for your next credits.
+  </Accordion>
+  <Accordion title="Do unused credits carry over?">
+    On paid plans, for 14 days after renewal. Credits you bought as a top-up never expire.
+  </Accordion>
+  <Accordion title="Does it replace my CRM?">
+    It can. It also works next to HubSpot, Pipedrive, Close, Attio and GoHighLevel. There is no Salesforce integration today.
+  </Accordion>
+  <Accordion title="Can I use it for clients?">
+    Yes, with an [Agency plan](/help/pricing#agency). Each client has a separate workspace.
+  </Accordion>
+  <Accordion title="Is my data used to train AI?">
+    Orbit does not use it to train foundation models and does not sell it. To do the work, content is sent to AI and data providers. See [Security](/help/security).
+  </Accordion>
+  <Accordion title="Can I host Orbit myself?">
+    No. Orbit is a hosted service.
+  </Accordion>
+  <Accordion title="Who makes Orbit?">
+    Fraima, founded by Jonatan Blum.
+  </Accordion>
+</AccordionGroup>
