@@ -25,6 +25,7 @@ B2B people and companies, LinkedIn data, web scraping, email checks, X and Reddi
 | Phone and text | Twilio, Vapi |
 | Messaging | WhatsApp Business (official), Slack, Telegram bots |
 | Work | Notion, Airtable, Linear, GitHub issues, Workiz |
+| Files | [SharePoint](#connect-sharepoint) |
 | Ads and search | Meta Ads, Google Search Console, Semrush |
 | Research | Perplexity, Tavily, Exa, SerpAPI |
 | Content | PosteAhora, X developer app, ElevenLabs |
@@ -40,6 +41,26 @@ Two safety points: campaigns and ads made in **Meta Ads** always start paused, a
 
 Keys are encrypted and never shown to the agent.
 
+### Connect SharePoint
+
+Your agents can find sites, search and read files, upload files, make folders, and read, add and update list rows. They read Word, Excel, PowerPoint, PDF and text files up to 25 MB. They never delete anything, but an upload can replace a file of the same name if you ask for that.
+
+You need a Microsoft 365 admin for the setup:
+
+1. In **Microsoft Entra ID**, open **App registrations → New registration**. Name it Orbit and register it. No redirect address is needed.
+2. Open **API permissions → Add a permission → Microsoft Graph → Application permissions** and pick one from the table below. Then press **Grant admin consent**.
+3. Open **Certificates & secrets → New client secret** and copy its **Value** right away. Microsoft shows it once.
+4. On the app's **Overview** page, copy the **Directory (tenant) ID** and the **Application (client) ID**.
+5. In Orbit, open the **SharePoint** card and paste all three. You can also add your main site address, which agents use when you don't name a site.
+
+| Permission | What agents can do |
+|---|---|
+| `Sites.Read.All` | Read every site |
+| `Sites.ReadWrite.All` | Also upload files, make folders and edit lists |
+| `Sites.Selected` | Only reach the sites your admin grants one by one |
+
+Orbit checks the details with Microsoft when you save. With `Sites.Selected`, give your agent the site's address, because it can't look sites up by name.
+
 ### Keep a connection to yourself
 
 By default everyone in the workspace, and their agents, can use a tool you connect. Turn on **Only me** and only you and the agents you created can use it. It works for tools you added with a key, custom APIs and MCP servers.
@@ -53,7 +74,7 @@ A teammate who can edit your agents can still change what those agents do with t
 ## Anything else
 
 - **Custom API:** add any service with a web address and a key.
-- **MCP servers:** add the address of any MCP server and its tools become available to your agents. Paste a token, or press **Sign in** if the server has its own sign-in page.
+- **MCP servers:** add the address of any MCP server and its tools become available to your agents. Paste a token, or press **Sign in** if the server has its own sign-in page. If the server refuses, the error shows whether Orbit sent a token, in which header and how long it was, plus the server's reply. Send that to whoever runs the server.
 - **Zapier, Make and n8n:** start agents, or receive their results, with [webhooks](/reference/webhooks).
 - **No connection at all:** use [the browser](/use/browser-agents).
 
