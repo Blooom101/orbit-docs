@@ -34,16 +34,26 @@ Two safety points: campaigns and ads made in **Meta Ads** always start paused, a
 
 ### Add a tool
 
-1. Open **Settings → Connectors** and search for the tool.
-2. Paste the key. The box tells you where to find it.
+1. Open **Settings → Connectors** and search for the tool. A green mark means it is already connected.
+2. Click its card and paste the key. The box tells you where to find it.
 3. Give an agent the tool under its **Configurations**, or let all agents use it.
 
 Keys are encrypted and never shown to the agent.
 
+### Keep a connection to yourself
+
+By default everyone in the workspace, and their agents, can use a tool you connect. Turn on **Only me** and only you and the agents you created can use it. It works for tools you added with a key, custom APIs and MCP servers.
+
+- Only the person who connected the tool sees the switch.
+- While it is on, only that person can replace or remove the connection.
+- Built-in data has no switch, because Orbit provides it.
+
+A teammate who can edit your agents can still change what those agents do with the connection. See [Teams and agencies](/use/teams-agencies) for who can do what.
+
 ## Anything else
 
 - **Custom API:** add any service with a web address and a key.
-- **MCP servers:** add the address of any MCP server and its tools become available to your agents.
+- **MCP servers:** add the address of any MCP server and its tools become available to your agents. Paste a token, or press **Sign in** if the server has its own sign-in page.
 - **Zapier, Make and n8n:** start agents, or receive their results, with [webhooks](/reference/webhooks).
 - **No connection at all:** use [the browser](/use/browser-agents).
 
